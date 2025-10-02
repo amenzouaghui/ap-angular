@@ -1,0 +1,24 @@
+<h1>Liste des tâches à faire :</h1>
+
+<input [(ngModel)]="task" type="text" placeholder="Ajouter todo" />
+<button (click)="ajouterTodo()">Ajouter</button>
+<ul>
+  @for (todo of todos; track todo.id) {
+  <li>
+    {{ todo.task }}
+    <input
+      type="checkbox"
+      [checked]="todo.state == 'done'"
+      (click)="changeState(todo.id)"
+      name=""
+      id=""
+    />
+    <button (click)="startEditing(todo.id)">Modifier</button>
+    <button (click)="supprimerTodo(todo.id)">Supprimer</button>
+  </li>
+
+  }
+</ul>
+
+<input [(ngModel)]="taskModified" type="text" placeholder="Modifier todo" />
+<button (click)="modifierTodo()">ok</button>
